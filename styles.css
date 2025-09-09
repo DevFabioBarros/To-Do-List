@@ -1,0 +1,243 @@
+body {
+    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#todo-container {
+    background: rgba(255, 255, 255, 0.2);
+    width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    color: black;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin-bottom: 20px;
+    background: linear-gradient(to right, rgb(41, 90, 180) 20%, rgb(197, 130, 159) 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#input-box {
+    width: 200px;
+    padding: 10px;
+    border: 1px solid rgba(148, 187, 233, 1);
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 17px;
+    background-color: rgba(255, 255, 255, 0.825);
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+#input-box:focus {
+    outline: none; 
+    border-color: rgba(148, 187, 233, 1); 
+    box-shadow: 0 0 8px rgba(148, 187, 233, 0.6); 
+    background-color: rgba(255, 255, 255, 1); 
+}
+
+#input-box:hover {
+    border-color: rgba(148, 187, 233, 0.7);
+}
+
+#input-button {
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.4s;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(246, 155, 195);
+    color: white;
+}
+
+#input-button:hover {
+    background-color: rgba(148, 187, 233, 1);
+}
+
+h2 {
+    background: linear-gradient(to right, rgba(41, 90, 180, 0.667) 20%, rgb(197, 130, 159) 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-top: 7%;
+}
+
+#task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#delete-all-button {
+    margin-top: 0;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: rgba(238, 174, 202, 1);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+#delete-all-button:hover {
+    background-color: rgb(222, 154, 184);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+    color: rgb(22, 72, 130);
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    animation: popAnimation 0.4s ease-out;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+li:hover {
+    box-shadow: 0 4px 16px rgba(148, 187, 233, 0.5);
+}
+
+li.completed {
+    background-color: rgba(200, 200, 200, 0.3);
+}
+
+li:focus-within {
+    outline: none;
+    box-shadow: 0 0 10px rgba(41, 90, 180, 0.8);
+}
+
+.edit-btn, .delete-btn {
+    cursor: pointer;
+    border: none;
+    padding: 3px 5px;
+    background: none;
+}
+
+.edit-btn {
+    color: rgba(137, 43, 226, 0.403);
+}
+
+.delete-btn {
+    color: rgba(220, 20, 60, 0.518);
+}
+
+.delete-btn:hover {
+    color: rgb(236, 106, 132);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(238, 174, 202, 1), rgba(148, 187, 233, 1));
+    margin: 30px 0;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid rgba(148, 187, 233, 1);
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    margin-right: 10px;
+}
+
+input[type="checkbox"]:checked {
+    background-color: rgba(148, 187, 233, 1);
+    border-color: rgba(148, 187, 233, 1);
+}
+
+input[type="checkbox"]:checked::before {
+    content: '✓';
+    color: white;
+    position: relative;
+    top: -3px;
+    left: 2px;
+    font-size: 16px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: rgb(22, 72, 130);
+    cursor: pointer;
+    width: 100%;
+}
+
+.completed span {
+    text-decoration: line-through;
+    color: gray;
+}
+
+input[type="checkbox"]:hover {
+    background-color: rgba(148, 187, 233, 0.3);
+    border-color: rgba(148, 187, 233, 0.7);
+}
+
+.task-text {
+    display: inline-block;
+    padding: 2px 5px;
+    transition: background-color 0.3s ease, border 0.3s ease;
+}
+
+.task-text[contenteditable="true"] {
+    outline: none;
+    background-color: rgba(148, 187, 233, 0.2);
+    border-radius: 4px;
+}
+
+.task-text[contenteditable="true"]:empty:before {
+    content: "\00a0";
+}
+
+.counter-container {
+    margin-top: 20px;
+    font-size: 16px;
+    color: rgb(22, 72, 130);
+    text-align: center;
+}
+
+@keyframes popAnimation {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 470px) {
+    #todo-container {
+        width: 300px;
+    }
+}
