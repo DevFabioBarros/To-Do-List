@@ -22,7 +22,7 @@ This is a simple and interactive To-Do List application built using HTML, CSS, a
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/todo-list.git
+   git clone https://github.com/DevFabioBarros/To-Do-List.git
 2. Navigate to the project directory: 
    ```bash 
    cd todo-list
