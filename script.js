@@ -10,6 +10,7 @@ function updateCounters(){
 
     completedCounter.textContent = completedTasks;
     uncompletedCounter.textContent = uncompletedTasks;
+    saveData(); // Adicionado aqui para salvar a contagem
 }
 
 function updateDeleteAllButton() {
@@ -40,10 +41,23 @@ function addTask(){
     listContainer.appendChild(li);
     inputBox.value = "";
 
+    // Adiciona event listeners à nova tarefa
+    attachEventListeners(li);
+    updateCounters();
+    updateDeleteAllButton();
+}
+
+// Função para adicionar os event listeners às tarefas (nova ou carregada)
+function attachEventListeners(li) {
     const checkbox = li.querySelector("input");
     const editBtn = li.querySelector(".edit-btn");
     const taskSpan = li.querySelector(".task-text");
     const deleteBtn = li.querySelector(".delete-btn");
+
+    // Mantém o estado do checkbox
+    if (li.classList.contains("completed")) {
+      checkbox.checked = true;
+    }
 
     checkbox.addEventListener("click", function(){
         li.classList.toggle("completed", checkbox.checked);
@@ -86,9 +100,6 @@ function addTask(){
             updateDeleteAllButton();
         }
     });
-
-    updateCounters();
-    updateDeleteAllButton();
 }
 
 inputBox.addEventListener("keydown", function(event){
@@ -104,3 +115,16 @@ deleteAllButton.addEventListener("click", function () {
         updateDeleteAllButton();
     }
 });
+
+function saveData(){
+    localStorage.setItem("data", listContainer.innerHTML);
+}
+
+function showTask(){
+    listContainer.innerHTML = localStorage.getItem("data");
+    const tasks = listContainer.querySelectorAll("li");
+    tasks.forEach(task => attachEventListeners(task));
+    updateCounters();
+    updateDeleteAllButton();
+}
+showTask();
